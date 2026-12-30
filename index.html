@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Un detalle para ti</title>
+  <meta name="description" content="Cuenta regresiva, fuegos artificiales y un regalo de Damian para sus amigos y amigas." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="city" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <button class="sound" id="soundButton" type="button" aria-pressed="true">
+    <span class="sound-dot"></span><span id="soundLabel">Sonido encendido</span>
+  </button>
+
+  <main class="stage">
+    <!-- 1. Cuenta regresiva 10 → 0 -->
+    <section class="scene countdown-scene active" id="countdownScene">
+      <p class="kicker" id="countdownKicker">Damian tiene algo para ti</p>
+      <div class="count-diamond" id="countDiamond">
+        <span class="diamond-corner corner-top" aria-hidden="true">✦</span>
+        <span class="diamond-corner corner-right" aria-hidden="true">✦</span>
+        <span class="diamond-corner corner-bottom" aria-hidden="true">✦</span>
+        <span class="diamond-corner corner-left" aria-hidden="true">✦</span>
+        <strong id="countNumber" role="timer" aria-label="Cuenta regresiva">10</strong>
+      </div>
+      <div class="count-stars" id="countStars" aria-hidden="true"></div>
+      <p class="count-caption">Prepárate…</p>
+
+      <form class="creator" id="creator" hidden>
+        <label for="friendName">Personaliza este detalle</label>
+        <div>
+          <input id="friendName" type="text" placeholder="Nombre de tu amigo o amiga" autocomplete="off" />
+          <button type="submit">Crear enlace</button>
+        </div>
+        <p id="creatorStatus" role="status"></p>
+        <button class="start" id="startButton" type="button">Empezar la cuenta</button>
+      </form>
+    </section>
+
+    <!-- 2. Los fuegos forman el mensaje en el canvas -->
+    <section class="scene fireworks-scene" id="fireworksScene" aria-hidden="true">
+      <h1 class="sr-only">¡Feliz Año Nuevo 2027!</h1>
+    </section>
+
+    <!-- 3. Avatar con el regalo -->
+    <section class="scene avatar-scene" id="avatarScene" aria-hidden="true">
+      <div class="avatar-wrap" id="avatarWrap">
+        <div class="speech" id="speech">Esto es para ti</div>
+        <img id="avatarImg" src="assets/avatar-caminando.webp" alt="Avatar de Damian caminando con las manos detrás de la espalda" />
+        <button class="gift-hotspot" id="giftButton" type="button" disabled aria-label="Tocar el regalo para abrir el mensaje">
+          <span class="gift-pulse"></span>
+        </button>
+        <div class="avatar-shadow" aria-hidden="true"></div>
+      </div>
+      <p class="gift-hint" id="giftHint">Toca el regalo</p>
+
+      <article class="message-card" id="messageCard" hidden>
+        <p class="message-kicker">Para mis amigos y amigas</p>
+        <h2 id="messageTitle">Gracias por estar</h2>
+        <p id="messageText">
+          Gracias por ser parte de mi año. Que el 2027 te traiga salud, risas
+          y todo lo bueno que mereces. Cuenta conmigo, siempre.
+        </p>
+        <p class="signature">— Damian</p>
+        <div class="actions">
+          <button class="ghost" id="restartButton" type="button">Verlo otra vez</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
