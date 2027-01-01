@@ -21,6 +21,7 @@ const status = document.querySelector("#status");
 const creator = document.querySelector("#creator");
 const creatorStatus = document.querySelector("#creatorStatus");
 const friendInput = document.querySelector("#friendName");
+const beginButton = document.querySelector("#beginButton");
 
 if (friendName) {
   countdownKicker.textContent = `${friendName}, Damian tiene algo para ti`;
@@ -60,6 +61,7 @@ function startCountdown() {
   if (sequenceStarted) return;
   sequenceStarted = true;
   creator.hidden = true;
+  if (beginButton) beginButton.hidden = true;
   showScene(countdownScene);
 
   let value = 10;
@@ -461,9 +463,26 @@ function playFinale() {
 
 // Los navegadores bloquean el audio sin un toque previo: el primer toque
 // en cualquier parte desbloquea el sonido y, si ya tocaba, lo reproduce.
-document.addEventListener("pointerdown", () => {
+let audioUnlocked = false;
+function unlockAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === "suspended") audioCtx.resume();
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  finaleAudio.muted = true;
+  const prime = finaleAudio.play();
+  if (prime && prime.then) {
+    prime.then(() => {
+      finaleAudio.pause();
+      finaleAudio.currentTime = 0;
+      finaleAudio.muted = false;
+    }).catch(() => { finaleAudio.muted = false; audioUnlocked = false; });
+  } else {
+    finaleAudio.muted = false;
+  }
+}
+document.addEventListener("pointerdown", () => {
+  unlockAudio();
   if (finalePending) playFinale();
 });
 
@@ -587,5 +606,16 @@ window.addEventListener("pointermove", (event) => {
   document.body.style.setProperty("--py", `${py.toFixed(1)}px`);
 }, { passive: true });
 
-/* Arranque: todo definido, ahora sí corre la cuenta 10 → 0 */
-if (!creatorMode) startCountdown();
+/* Arranque: se espera el toque en Empezar para desbloquear el sonido;
+   sin ese toque el navegador bloquea el audio al terminar la cuenta. */
+if (creatorMode) {
+  if (beginButton) beginButton.hidden = true;
+  document.querySelector("#startButton").addEventListener("click", unlockAudio);
+} else if (beginButton) {
+  beginButton.addEventListener("click", () => {
+    unlockAudio();
+    startCountdown();
+  });
+} else {
+  startCountdown();
+}

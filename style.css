@@ -203,6 +203,7 @@ body {
   cursor: pointer;
 }
 .creator .start { margin-top: 8px; }
+.begin { margin-top: 6px; padding: 15px 38px; font-size: 1.05rem; box-shadow: 0 14px 34px rgba(240,196,108,.35); }
 .creator p { min-height: 1.3em; color: var(--gold-soft); overflow-wrap: anywhere; }
 
 /* Avatar y regalo */
@@ -371,6 +372,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 
 @media (max-width: 560px) {
   .avatar-wrap { width: min(360px, 84vw); }
+  .avatar-scene.message-open .avatar-wrap { width: min(220px, 52vw); }
+  .message-card { padding: 20px 18px; }
+  .message-card h2 { font-size: 1.7rem; }
+  .message-card > p:not(.message-kicker):not(.signature):not(.status) { font-size: .98rem; line-height: 1.55; }
   .speech { right: -2%; max-width: 150px; font-size: .94rem; }
   .message-card { margin-top: -22px; }
   .actions button { flex: 1 1 100%; }
