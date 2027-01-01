@@ -25,7 +25,7 @@ const friendInput = document.querySelector("#friendName");
 if (friendName) {
   countdownKicker.textContent = `${friendName}, Damian tiene algo para ti`;
   speech.textContent = `${friendName}, esto es para ti`;
-  messageTitle.textContent = `${friendName}, gracias por estar`;
+  messageTitle.textContent = `${friendName}, sobrevivimos al 2026`;
   document.title = `Un detalle para ${friendName}`;
 }
 
